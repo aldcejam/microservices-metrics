@@ -1,3 +1,70 @@
-/* You can add global styles to this file, and also import other style files */
+ @import "tailwindcss";
 
-@import "tailwindcss";
+/* 1. Definição das Variáveis (CSS Padrão) */
+:root {
+  /* --- CORES VIBRANTES (10% - Acento) --- */
+  --color-brand-solid: oklch(51.01% 0.274 263.83); /* Bright Blue */
+  --color-brand-warning: oklch(75% 0.15 85);       /* Amarelo Warning */
+  
+  /* Gradiente especial */
+  --brand-gradient: linear-gradient(90deg, 
+      oklch(63.32% 0.24 31.68) 0%, 
+      oklch(69.02% 0.277 332.77) 50%, 
+      oklch(53.18% 0.28 296.97) 100%
+  );
+
+  /* --- TEMA LIGHT (Padrão) --- */
+  /* 60% Dominante */
+  --bg-dominant: #f3f4f6;
+  --fg-dominant: #1f2937;
+
+  /* 30% Secundário */
+  --bg-secondary: #ffffff;
+  --border-secondary: #e5e7eb;
+  --fg-secondary: #6b7280;
+}
+
+/* --- TEMA DARK (Ativado pela classe .dark) --- */
+.dark {
+  /* 60% Dominante */
+  --bg-dominant: #010409;
+  --fg-dominant: #e2e8f0;
+
+  /* 30% Secundário */
+  --bg-secondary: #0d1117;
+  --border-secondary: #30363d;
+  --fg-secondary: #8b949e;
+}
+
+/* 2. Configuração do Tailwind v4 (Mapeamento) */
+@theme {
+  /* Mapeia as variáveis acima para classes como bg-dominant, text-accent, etc. */
+  
+  /* Cores: --color-[nome] cria classes bg-[nome], text-[nome], border-[nome] */
+  --color-dominant: var(--bg-dominant);
+  --color-dominant-fg: var(--fg-dominant);
+  
+  --color-secondary: var(--bg-secondary);
+  --color-secondary-border: var(--border-secondary);
+  --color-secondary-fg: var(--fg-secondary);
+  
+  --color-accent: var(--color-brand-solid);
+  --color-accent-warning: var(--color-brand-warning);
+
+  /* Fontes (Opcional) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Imagens de fundo customizadas (para o gradiente) */
+  --background-image-brand-gradient: var(--brand-gradient);
+}
+
+/* 3. Estilos Base e Utilitários Customizados */
+
+/* Força a transição suave em tudo */
+body {
+  background-color: var(--bg-dominant);
+  color: var(--fg-dominant);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
